@@ -1,0 +1,19 @@
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+    <p>This is a simple .NET 8 MVC application with authentication.</p>
+    
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <p class="text-success">You are logged in as: <strong>@User.Identity.Name</strong></p>
+        <a asp-controller="Home" asp-action="Protected" class="btn btn-primary">Go to Protected Page</a>
+    }
+    else
+    {
+        <p class="text-info">Please <a asp-controller="Account" asp-action="Login">login</a> to access protected pages.</p>
+    }
+</div>
+

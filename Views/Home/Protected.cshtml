@@ -1,0 +1,12 @@
+@{
+    ViewData["Title"] = "Protected Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Protected Page</h1>
+    <p class="text-success">This page is protected and requires authentication.</p>
+    <p>You are logged in as: <strong>@User.Identity?.Name</strong></p>
+    <p>Only authenticated users can see this page.</p>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Back to Home</a>
+</div>
+
